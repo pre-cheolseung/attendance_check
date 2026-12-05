@@ -30,7 +30,7 @@ class UserInfoRepository {
 }
 
 class SettingsScreen extends StatefulWidget {
-  const SettingsScreen({Key? key}) : super(key: key);   // const 생성자 : 최초 선언 후 변경 불가능한 빌드 타임 함수
+  const SettingsScreen({super.key});   // const 생성자 : 최초 선언 후 변경 불가능한 빌드 타임 함수
 
   @override
   // State<SettingsScreen> createState() => _SettingsScreenState();
@@ -202,14 +202,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   ),
                 ),
                 keyboardType: TextInputType.emailAddress,   // 이메일 입력용 키보드 타입
-                validator: (value) {
+                // Form의 validator 함수를 실행하면 입력 값을 확인
+                validator: (String? value) {
+                  // 이메일이 입력되지 않았다면 에러 메시지를 반환
                   if (value == null || value.trim().isEmpty) {
-                    return 'Please enter your e-mail.';
-                  }           
-                  if (!RegExp(r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$',).hasMatch(value)) {
-                    return 'Please enter a valid email format.';
+                    return 'Please enter your e-mail!';
                   }
-                  return null;
+                  // 정규표현식을 이용해 앞뒤 공백을 제거(trim)한 상태로 이메일 형식 확인
+                  if (!RegExp(r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$',).hasMatch(value.trim())) {
+                    return 'Please enter a valid e-mail format!';
+                  }
+                  return null;   // 입력 값에 문제가 없다면 null 반환
                 },
               ),
               Spacer(),   // 중간의 남은 공간을 모두 차지하여 아래 위젯을 가장 밑으로 배치
